@@ -37,7 +37,7 @@ LMHE optimizer is built on the innovative foundations provided by the projects b
 - [NewtonNet](https://github.com/THGLab/NewtonNet/tree/HessianCalculator)
 - [MLHessian-TSopt](https://github.com/THGLab/MLHessian-TSopt)
 - [e3nn](https://github.com/e3nn/e3nn)
-- [GotenNet](https://github.com/sarpaykent/GotenNet/tree/main)
+- [GotenNet](https://github.com/sarpaykent/GotenNet)
 - [Sella](https://github.com/zadorlab/sella)
 
 ## Contact
