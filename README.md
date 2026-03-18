@@ -33,7 +33,7 @@ Jupyter notebooks for reproducing the quantitative evaluations presented in the 
 The datasets used to train the LMHE predictors, along with the initial TS guess geometries and final optimized trajectories, are hosted on Figshare: [10.6084/m9.figshare.31791964](https://doi.org/10.6084/m9.figshare.31791964).
 
 ## Acknowledgements
-LMHE optimizer is built on the innovative foundations provided by the projects below.
+The LMHE optimizer builds upon the innovative foundations provided by the following projects. Note that customized components extracted from GotenNet and e3nn are included directly within this repository.
 - [NewtonNet](https://github.com/THGLab/NewtonNet/tree/HessianCalculator)
 - [MLHessian-TSopt](https://github.com/THGLab/MLHessian-TSopt)
 - [e3nn](https://github.com/e3nn/e3nn)
