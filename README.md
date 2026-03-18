@@ -1,30 +1,38 @@
-# LMHE-TSopt
-This repository contains scripts of "Machine-Learned Leftmost Hessian Eigenvectors for Robust Transition State Finding" for training leftmost Hessian eigenvector (LMHE) predictors, running transition state (TS) optimizations and analyzing optimization results.
+# LMHE-TSopt: Machine-Learned Leftmost Hessian Eigenvectors for Robust Transition State Finding
+This repository contains the official implementation and associated scripts for the paper "Machine-Learned Leftmost Hessian Eigenvectors for Robust Transition State Finding". This codebase provides the framework for training $E(3)$-equivariant leftmost Hessian eigenvector (LMHE) predictors, integrating them into restricted-step partitioned rational function optimization (RS-PRFO), and executing robust transition state (TS) optimizations without the prohibitive cost of full Hessian calculations.
 
-# Training
-- `Train/GotenNet-GA`: Implementation and training scripts for GotenNet-GA models.
-- `Train/GotenNet`: Implementation and training scripts for vanilla GotenNet models.
+## Repository Structure
+### 1. Training (`Train/`)
+Contains the implementation and training scripts for the $E(3)$-equivariant neural networks.
+- `GotenNet-GA/`: Scripts for implementing and training the proposed architecture incorporating the global attention module.
+- `GotenNet/`: Scripts for implementing and training the baseline (vanilla) GotenNet models.
 
-# Models
-- `Models/GotenNet-GA`: Model checkpoints, hyper-parameters and training metrics logs for GotenNet-GA models.
-  -  `attnout1_logs`: Small scale model.
-  -  `attnout3_logs`: Medium scale model, with `version_0` being an intermediate checkpoint and `version_0-1` being the final model.
-  -  `production_logs`: Ensemble of medium scale models, with `version_n` (n=0~4) being intermediate checkpoints and `version_n-1` being the final models.
-- `Models/GotenNet`: Model checkpoints, hyper-parameters and training logs for vanilla GotenNet models.
-  -  `vanilla_logs`: Small scale model.
-  -  `vanilla1_logs`: Medium scale model.
+### 2. Model Checkpoints (`Models/`)
+Contains model parameters, hyperparameters, and training logs.
+- `GotenNet-GA/`:
+  -  `attnout1_logs/`: Small-scale model checkpoints.
+  -  `attnout3_logs/`: Medium-scale model checkpoints (`version_0` denotes an intermediate checkpoint; `version_0-1` is the final converged model).
+  -  `production_logs/`: Ensemble of medium-scale models (`version_n` for $n=0$ to $4$ denote intermediate checkpoints; `version_n-1` are the final ensemble members used for uncertainty quantification).
+- `GotenNet/`:
+  -  `vanilla_logs/`: Small-scale baseline model.
+  -  `vanilla1_logs/`: Medium-scale baseline model.
 
-# TS Optimization
-- `TSopt/qn`: TS optimization script for the quasi-Newton (TS-BFGS) method.
-- `TSopt/full`: TS optimization script for the full Hessian method.
-- `TSopt/ts-attnout3-version0-1`: TS optimization scripts for the single inference LMHE method.
-- `TSopt/ensemble5-ts-attnout3-version0-1`: TS optimization scripts for the ensemble LMHE method.
+### 3. Transition State Optimization (`TSopt/`)
+Contains scripts for performing TS optimization with different strategies on the Sella benchmark set.
+- `qn/`: Optimization using the standard quasi-Newton (TS-BFGS) updating method.
+- `full/`: Optimization using exact analytical Hessians derived via automatic differentiation.
+- `ts-attnout3-version0-1/`: LMHE-guided optimization using a single-inference predictor.
+- `ensemble5-ts-attnout3-version0-1/`: LMHE-guided optimization incorporating the 5-model ensemble consistency check for real-time uncertainty quantification and dynamic fallback.
 
-# Analysis
-- `Analysis/AnalyzeUncertain.ipynb`: Notebook for analyze ensemble consistency.
-- `Analysis/AnalyzeTS.ipynb`: Notebook for analyze TS optimization results.
+### 4. Analysis (`Analysis/`)
+Jupyter notebooks for reproducing the quantitative evaluations presented in the manuscript.
+- `AnalyzeUncertain.ipynb`: Evaluates ensemble consistency and its correlation with prediction accuracy.
+- `AnalyzeTS.ipynb`: Classifies optimization results and analyzes wall times and gradient evaluation counts across methods.
 
-# Acknowledgements
+## Data Availability
+The datasets used to train the LMHE predictors, along with the initial TS guess geometries and final optimized trajectories, are hosted on Figshare: [10.6084/m9.figshare.31791964](https://doi.org/10.6084/m9.figshare.31791964).
+
+## Acknowledgements
 LMHE optimizer is built on the innovative foundations provided by the projects below.
 - [NewtonNet](https://github.com/THGLab/NewtonNet/tree/HessianCalculator)
 - [MLHessian-TSopt](https://github.com/THGLab/MLHessian-TSopt)
@@ -32,5 +40,5 @@ LMHE optimizer is built on the innovative foundations provided by the projects b
 - [GotenNet](https://github.com/sarpaykent/GotenNet/tree/main)
 - [Sella](https://github.com/zadorlab/sella)
 
-# Note
-For detailed information on setup and configuration, please feel free to reach out to corresponding paper authors (including me) for assistance.
+## Contact
+For detailed information on setup and configuration, please feel free to open an issue in this repository or contact the corresponding authors.
